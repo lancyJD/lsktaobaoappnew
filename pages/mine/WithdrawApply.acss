@@ -1,0 +1,17 @@
+.page{min-height:100vh;background:#f5f6f8;padding:12px;}
+.tabs{display:flex;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:10px;}
+.tab{flex:1;text-align:center;padding:12px 0;color:#666;background:#f4f4f4;}
+.tab.active{background:#faab0c;color:#fff;}
+.card{background:#fff;border-radius:8px;padding:10px;margin-bottom:10px;}
+.row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;padding:10px 0;}
+.row:last-child{border-bottom:none;}
+.label{width:110px;color:#666;font-size:14px;}
+.input{flex:1;text-align:right;font-size:14px;}
+.radio-wrap{display:flex;gap:14px;}
+.btn{
+  margin:16px 16px 0;
+  background:#faab0c;
+  color:#fff;
+  border:none;
+  border-radius:44px;
+}

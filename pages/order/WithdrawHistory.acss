@@ -1,0 +1,11 @@
+.page{min-height:100vh;background:#fff;padding:12px;}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f0f0;}
+.left,.right{display:flex;flex-direction:column;}
+.title{font-size:14px;color:#333;}
+.time{font-size:12px;color:#999;margin-top:6px;}
+.amount{font-size:16px;color:#333;font-weight:600;text-align:right;}
+.status{font-size:12px;color:#999;text-align:right;margin-top:4px;}
+.status.success{color:#07c160;}
+.status.failed{color:#ff4d4f;}
+.status.pending,.status.trading{color:#fa8c16;}
+.empty{text-align:center;color:#999;margin-top:40px;}

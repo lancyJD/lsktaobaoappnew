@@ -1,0 +1,83 @@
+.page{min-height:100vh;background:#f5f6f8;padding:12px;}
+.head,.row{display:flex;background:#fff;padding:10px;border-radius:6px;margin-bottom:8px;}
+.head{font-weight:600;}
+.head text{flex:1;text-align:center;}
+.cell{flex:1;word-break:break-all;font-size:12px;text-align:center;}
+.status{text-align:center;}
+.status.success{color:#07c160;}
+.status.failed{color:#ff4d4f;}
+.status.confirming,.status.pending{color:#fa8c16;}
+.empty{text-align:center;color:#999;margin-top:40px;font-size:14px;}
+.empty-wrap{padding:40px 20px;}
+.row{align-items:center;}
+
+.order-card{
+  background:#fff;
+  border-radius:8px;
+  padding:4px 12px;
+  margin-bottom:12px;
+}
+.order-card .row{
+  border-bottom:1px solid #f0f0f0;
+  padding:10px 0;
+  background:transparent;
+  border-radius:0;
+  margin-bottom:0;
+}
+.order-card .row:last-child{border-bottom:none;}
+.order-card .label{
+  width:90px;
+  color:#666;
+  font-size:14px;
+  text-align:left;
+}
+.order-card .value{
+  flex:1;
+  color:#323233;
+  font-size:14px;
+  text-align:right;
+  word-break:break-all;
+}
+
+.action-tip{
+  margin-bottom:12px;
+}
+.actions{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  gap:4px;
+}
+.mini-btn{
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 12px;
+  height:26px;
+  border-radius:4px;
+  background:#f0f0f0;
+  color:#666;
+  border:none;
+}
+.mini-btn.ok.selected{background:#52c41a;color:#fff;}
+.mini-btn.no.selected{background:#ff4d4f;color:#fff;}
+.tick{margin-left:2px;font-size:10px;}
+
+.footer-wrap{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:12px;
+  background:#fff;
+  box-shadow:0 -2px 8px rgba(0,0,0,0.05);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+.submit-btn{
+  background:#faab0c;
+  color:#fff;
+  border:none;
+  border-radius:44px;
+}
+.page{padding-bottom:100px;} /* 预留底部高度 */

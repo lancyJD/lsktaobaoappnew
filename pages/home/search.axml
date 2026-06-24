@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="search-box">
+    <input class="input" placeholder="请输入关键词" value="{{keyword}}" onInput="onInput" confirm-type="search" onConfirm="onSearch" />
+  </view>
+  <view a:if="{{list.length === 0}}" class="empty">暂无数据</view>
+  <view a:for="{{list}}" a:key="product_type" class="item" data-index="{{index}}" onTap="selectItem">
+    <image a:if="{{item.display_img_url}}" class="thumb" src="{{item.display_img_url}}" mode="aspectFill" />
+    <view a:else class="thumb txt">{{(item.spu_name || '').slice(0,1)}}</view>
+    <view class="main">
+      <text class="title">{{item.spu_name}}</text>
+      <!-- <text class="sub">{{item.product_type}}</text> -->
+    </view>
+  </view>
+</view>

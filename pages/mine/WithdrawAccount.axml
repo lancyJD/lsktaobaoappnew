@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{tab===1?'active':''}}" data-tab="1" onTap="switchTab">支付宝</view>
+    <view class="tab {{tab===2?'active':''}}" data-tab="2" onTap="switchTab">银行卡</view>
+  </view>
+
+  <view class="card" a:if="{{tab===1}}">
+    <view class="row"><text class="label">姓名</text><input class="input" disabled value="{{real_name}}" /></view>
+    <view class="row"><text class="label">支付宝</text><input class="input" disabled="{{!alipayEditable}}" value="{{alipay}}" placeholder="请输入支付宝账号手机号" onInput="onAlipayInput" /></view>
+    <view class="row"><text class="label">二次确认</text><input class="input" disabled="{{!alipayEditable}}" value="{{alipay2}}" placeholder="请再次输入支付宝账号" onInput="onAlipay2Input" /></view>
+    <button a:if="{{!alipayEditable}}" class="btn edit-btn" onTap="editAlipay">编辑支付宝</button>
+    <button a:if="{{alipayEditable}}" class="btn" type="primary" onTap="saveAlipay">提交账户信息</button>
+  </view>
+
+  <view class="card" a:if="{{tab===2}}">
+    <view class="row"><text class="label">姓名</text><input class="input" disabled value="{{real_name}}" /></view>
+    <view class="row"><text class="label">银行名称</text><input class="input" disabled="{{!bankEditable}}" value="{{bank_name}}" placeholder="请输入银行名称" onInput="onBankNameInput" /></view>
+    <view class="row"><text class="label">银行卡号</text><input class="input" disabled="{{!bankEditable}}" value="{{card_number}}" placeholder="请输入银行卡号" onInput="onCardInput" /></view>
+    <button a:if="{{!bankEditable}}" class="btn edit-btn" onTap="editBank">编辑银行</button>
+    <button a:if="{{bankEditable}}" class="btn" type="primary" onTap="saveBank">提交账户信息</button>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+.page { background:#f5f6f8; min-height:100vh; padding:12px; }
+.search-box { background:#fff; border-radius:20px; padding:8px 12px; margin-bottom:10px; }
+.input { height:34px; }
+.item { display:flex; align-items:center; background:#fff; border-radius:8px; margin-bottom:8px; padding:10px; }
+.thumb { width:40px; height:40px; border-radius:6px; background:#ffe8cc; }
+.thumb.txt { display:flex; align-items:center; justify-content:center; color:#fa8c16; }
+.main { margin-left:10px; display:flex; flex-direction:column; }
+.title { color:#222; font-size:14px; }
+.sub { color:#999; font-size:12px; margin-top:4px; }
+.empty { text-align:center; color:#999; margin-top:40px; }

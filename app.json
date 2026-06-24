@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/shop/index_nav",
+    "pages/order/index",
+    "pages/mine/index",
+    "pages/home/search",
+    "pages/mine/Login",
+    "pages/mine/Protocle",
+    "pages/mine/CertifiedLevel",
+    "pages/mine/Certified",
+    "pages/mine/WithdrawAccount",
+    "pages/mine/WithdrawApply",
+    "pages/order/TransferInfo",
+    "pages/order/UnsettledOrderInfo",
+    "pages/mine/FundFlow",
+    "pages/order/WithdrawHistory",
+    "pages/merchant/product-config",
+    "pages/index/index"
+  ],
+  "plugins": {
+    "openTrade": {
+      "version": "*",
+      "provider": "3000000003647041"
+    }
+  },
+  
+  "window": {
+    "defaultTitle": "乐收卡",
+    "titleBarColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarForceEnable": true,
+    "transparentTitle": "none",
+    "titlePenetrate": "NO",
+    "showTitleLoading": "NO",
+    "allowsBounceVertical": "YES"
+  },
+  "tabBar": {
+    "textColor": "#898989",
+    "selectedColor": "#1874FF",
+    "backgroundColor": "#ffffff",
+    "items": [
+      {
+        "pagePath": "pages/shop/index_nav",
+        "name": "转让卡券",
+        "icon": "static/image/tab/transfer.png",
+        "activeIcon": "static/image/tab/transfer-select.png"
+      },
+      {
+        "pagePath": "pages/order/index",
+        "name": "订单列表",
+        "icon": "static/image/tab/transfer-record.png",
+        "activeIcon": "static/image/tab/transfer-record-select.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "name": "我的",
+        "icon": "static/image/tab/user.png",
+        "activeIcon": "static/image/tab/user-select.png"
+      }
+    ]
+  }
+}

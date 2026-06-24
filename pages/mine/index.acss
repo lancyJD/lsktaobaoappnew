@@ -1,0 +1,269 @@
+page {
+  background-color: #f4f5f6;
+}
+
+.user {
+  background-color: #f4f5f6;
+  min-height: 100vh;
+  padding-bottom: 28px;
+}
+
+/* ====== 头部 ====== */
+.user-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.banner {
+  width: 100%;
+  display: block;
+}
+
+/* 未登录：立即登录按钮 */
+.login-btn {
+  position: absolute;
+  left: 15px;
+  top: 40px;
+  background: #232e5b;
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: #fff;
+  font-size: 14px;
+  z-index: 5;
+}
+
+/* 已登录：头像 + 手机号 + 标签 */
+.user-content {
+  position: absolute;
+  left: 16px;
+  top: 30px;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+
+.user-top {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-sizing: border-box;
+}
+
+.detail-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 12px;
+}
+
+.detail-right .phone {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.detail-right .tag {
+  min-width: 68px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #523018;
+  background: linear-gradient(90deg, #fbe5c9 0%, #fad7b0 100%);
+  border-radius: 10px;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+/* ====== 账户余额深色卡（叠在 banner 底部） ====== */
+.user-money-group {
+  position: absolute;
+  width: calc(100% - 28px);
+  left: 14px;
+  bottom: 0;
+  height: 86px;
+  background: #232e5b;
+  border-radius: 12px;
+  color: #fff;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  z-index: 3;
+  box-shadow: 0 6px 16px rgba(35, 46, 91, 0.18);
+}
+
+.le-user-header {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.le-user-header .left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.le-user-header .left .label {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.money-row {
+  display: flex;
+  gap: 20px;
+}
+
+.money-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.money-item .money-label {
+  font-size: 12px;
+  color: #d3d5de;
+  margin-bottom: 3px;
+}
+
+.money-item .le-money {
+  color: #fff;
+  font-size: 13px;
+}
+
+.money-item .money-num {
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.le-user-header .right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.le-user-header .right .text {
+  display: flex;
+  align-items: center;
+  color: #d3d5de;
+  font-size: 14px;
+  text-align: right;
+}
+
+.le-user-header .right .text .arrow {
+  margin-left: 2px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.botton-tixian {
+  background: linear-gradient(90deg, #fbe5c9 0%, #fad7b0 100%);
+  border-radius: 24px;
+  height: 28px;
+  line-height: 28px;
+  font-size: 12px;
+  color: #333;
+  padding: 0 12px;
+}
+
+/* ====== 菜单 ====== */
+.user-menu-group {
+  position: relative;
+  z-index: 10;
+  background: transparent;
+  border-radius: 0;
+  overflow: hidden;
+  padding: 10px 12px 0;
+  margin: 0;
+}
+
+.box-menu {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(31, 36, 48, 0.06);
+}
+
+.cell {
+  display: flex;
+  background: #fff;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 14px;
+  min-height: 56px;
+  position: relative;
+}
+
+.cell::after {
+  position: absolute;
+  content: " ";
+  pointer-events: none;
+  right: 14px;
+  bottom: 0;
+  left: 14px;
+  border-bottom: 1px solid #ebedf0;
+  transform: scaleY(0.5);
+}
+
+.cell.last::after {
+  display: none;
+}
+
+.cell .body {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.cell .body .icon {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+}
+
+.cell .body text {
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+}
+
+.cell .chev {
+  color: #a8abb3;
+  font-size: 20px;
+}
+
+/* ====== 退出登录 ====== */
+.logout {
+  height: 52px;
+  line-height: 52px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  margin: 16px 12px 0;
+  box-shadow: 0 2px 12px rgba(31, 36, 48, 0.05);
+}
+
+.logout text {
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}

@@ -1,0 +1,13 @@
+<view class="page">
+  <view a:if="{{list.length === 0}}" class="empty">没有提现记录哦~</view>
+  <view a:for="{{list}}" a:key="order_number" class="item">
+    <view class="left">
+      <text class="title">提现至：{{item.account || item.name || '账户'}}</text>
+      <text class="time">{{item.create_time}}</text>
+    </view>
+    <view class="right">
+      <text class="amount">-{{item.amount}}</text>
+      <text class="status {{item.status}}">{{statusMap[item.status] || item.status}}</text>
+    </view>
+  </view>
+</view>

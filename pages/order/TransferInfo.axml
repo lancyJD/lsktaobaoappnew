@@ -1,0 +1,80 @@
+<view class="page">
+  <!-- 加载中 -->
+  <view a:if="{{loading}}" class="empty">加载中...</view>
+
+  <!-- 未登录引导 -->
+  <view a:elif="{{!isLogin}}" class="empty-wrap">
+    <view class="empty">登录后查看订单详情</view>
+    <button class="submit-btn" type="primary" onTap="goLogin">立即登录</button>
+  </view>
+
+  <!-- 订单基本信息 -->
+  <view a:elif="{{orderInfo}}">
+    <view class="order-card">
+      <view class="row">
+        <text class="label">订单号</text>
+        <text class="value">{{orderInfo.order_number || '-'}}</text>
+      </view>
+      <view class="row">
+        <text class="label">状态</text>
+        <text class="value">{{statusMap[orderInfo.status] || orderInfo.status || '-'}}</text>
+      </view>
+      <view class="row">
+        <text class="label">卡券名称</text>
+        <text class="value">{{orderInfo.name || orderInfo.product_code || '-'}}</text>
+      </view>
+      <view class="row">
+        <text class="label">面值</text>
+        <text class="value">{{orderInfo.face || 0}}</text>
+      </view>
+      <view class="row">
+        <text class="label">出让价格</text>
+        <text class="value">{{orderInfo.price || 0}}</text>
+      </view>
+      <view class="row">
+        <text class="label">数量</text>
+        <text class="value">{{orderInfo.num || 0}}</text>
+      </view>
+    </view>
+
+    <!-- 用户端：待填单状态时引导提交卡密 -->
+    <view a:if="{{role === 'client' && orderStatus === 'pending'}}" class="action-tip">
+      <button class="submit-btn" type="primary" onTap="goSubmitCards">前往提交卡密</button>
+    </view>
+
+    <!-- 卡密列表 -->
+    <view a:if="{{cards.length > 0}}" class="head">
+      <text>卡号</text>
+      <text>卡密</text>
+      <text>状态</text>
+    </view>
+    <view a:for="{{cards}}" a:key="id" class="row card-row">
+      <text class="cell">{{item.no || '-'}}</text>
+      <text class="cell">{{item.pwd || '-'}}</text>
+      <view a:if="{{role === 'merchant' && orderStatus==='confirming'}}" class="cell actions">
+        <button
+          class="mini-btn ok {{selectedStatusMap[item.id]==='success' ? 'selected' : ''}}"
+          size="mini"
+          data-id="{{item.id}}"
+          data-status="success"
+          onTap="onSelectStatus"
+        >有效<text a:if="{{selectedStatusMap[item.id]==='success'}}" class="tick">✔</text></button>
+        <button
+          class="mini-btn no {{selectedStatusMap[item.id]==='failed' ? 'selected' : ''}}"
+          size="mini"
+          data-id="{{item.id}}"
+          data-status="failed"
+          onTap="onSelectStatus"
+        >无效<text a:if="{{selectedStatusMap[item.id]==='failed'}}" class="tick">✔</text></button>
+      </view>
+      <view a:else class="cell status {{item.status}}">{{statusMap[item.status] || item.status}}</view>
+    </view>
+
+    <view class="footer-wrap" a:if="{{role === 'merchant' && orderStatus==='confirming'}}">
+      <button class="submit-btn" type="primary" loading="{{confirming}}" onTap="submitBatchConfirm">批量审核</button>
+    </view>
+  </view>
+
+  <!-- 订单不存在或没权限 -->
+  <view a:else class="empty">订单不存在或无权访问</view>
+</view>

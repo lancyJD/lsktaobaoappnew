@@ -1,0 +1,7 @@
+{
+  "appId": "3000000144400032",
+  "component2": false,
+  "enableAppxNg": true,
+  "miniappCanary": false,
+  "cloudbuild": true
+}

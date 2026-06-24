@@ -1,0 +1,210 @@
+{
+  "project_name": "淘宝项目",
+  "api_version": "1.0.0",
+  "modules": [
+    {
+      "module_name": "用户认证与信息",
+      "interfaces": [
+        {
+          "name": "登录接口",
+          "path": "/api/user/login",
+          "method": "POST",
+          "request_params": {
+            "code": { "required": false, "type": "string", "description": "邀请码（注册商家用户需要邀请码）" },
+            "phone": { "required": true, "type": "string", "description": "手机号" },
+            "auth_code": { "required": true, "type": "string", "description": "短信验证码" }
+          },
+          "response_data": {
+            "role": "用户角色 (merchant回收商户，client卖卡用户)",
+            "phone": "手机号",
+            "token": "登录token"
+          }
+        },
+        {
+          "name": "初级认证",
+          "path": "/api/user/init_auth",
+          "method": "POST",
+          "request_params": {
+            "real_name": { "required": true, "type": "string", "description": "真实姓名" },
+            "id_card": { "required": true, "type": "string", "description": "身份证" }
+          },
+          "response_data": {
+            "type": "验证类型 (3elements三要素)",
+            "code": "验证编码 (1则是验证通过)",
+            "msg": "结果描述"
+          }
+        }
+      ]
+    },
+    {
+      "module_name": "资金账户管理",
+      "interfaces": [
+        {
+          "name": "银行卡新增/更新",
+          "path": "/api/user/bank",
+          "method": "POST",
+          "request_params": {
+            "real_name": { "required": true, "type": "string", "description": "用户姓名" },
+            "bank_name": { "required": true, "type": "string", "description": "银行" },
+            "card_number": { "required": true, "type": "string", "description": "卡号" }
+          }
+        },
+        {
+          "name": "查询银行卡",
+          "path": "/api/user/bank_info",
+          "method": "GET"
+        },
+        {
+          "name": "支付宝新增/更新",
+          "path": "/api/user/zfb",
+          "method": "POST",
+          "request_params": {
+            "account": { "required": true, "type": "string", "description": "账户" },
+            "real_name": { "required": true, "type": "string", "description": "真实姓名" }
+          }
+        },
+        {
+          "name": "查询支付宝",
+          "path": "/api/user/zfb_info",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "module_name": "提现管理",
+      "interfaces": [
+        {
+          "name": "用户提现",
+          "path": "/api/user/withdrawal",
+          "method": "POST",
+          "request_params": {
+            "withdrawal_amt": { "required": true, "type": "number", "description": "提现金额，单位分" },
+            "auth_code": { "required": true, "type": "string", "description": "短信验证码" },
+            "partner_order_number": { "required": true, "type": "string", "description": "提现订单号" },
+            "withdrawal_type": { "required": true, "type": "number", "description": "提现类型，1支付宝 2银行卡" }
+          }
+        },
+        {
+          "name": "提现记录",
+          "path": "/api/user/withdrawal_history",
+          "method": "GET",
+          "response_data": {
+            "order_number": "订单号",
+            "name": "名称",
+            "amount": "提现金额",
+            "real_name": "提现用户",
+            "account": "账户",
+            "status": "状态",
+            "create_time": "提现时间",
+            "charge": "手续费"
+          }
+        }
+      ]
+    },
+    {
+      "module_name": "商城与订单",
+      "interfaces": [
+        {
+          "name": "查询产品类型",
+          "path": "/api/mall/search_spus",
+          "method": "GET",
+          "request_params": {
+            "keyword": { "required": false, "type": "string", "description": "模糊查询" }
+          },
+          "response_data": {
+            "spu_name": "产品名字",
+            "display_img_url": "产品图片",
+            "product_type": "产品编码"
+          }
+        },
+        {
+          "name": "创建订单",
+          "path": "/api/order/order",
+          "method": "POST",
+          "request_params": {
+            "price": { "required": true, "type": "number", "description": "单价，单位分" },
+            "num": { "required": true, "type": "number", "description": "数量" },
+            "face": { "required": true, "type": "number", "description": "面值" },
+            "product_type": { "required": true, "type": "string", "description": "产品编码" },
+            "phone": { "required": true, "type": "string", "description": "卖家手机号" }
+          },
+          "response_data": {
+            "order_number": "订单号"
+          }
+        },
+        {
+          "name": "查询订单",
+          "path": "/api/order/list",
+          "method": "GET",
+          "request_params": {
+            "status": { "required": false, "type": "string", "description": "订单状态" },
+            "page": { "required": false, "type": "number", "description": "页码" },
+            "keyword": { "required": false, "type": "string", "description": "模糊查询，对卡号或卡密模糊查询" }
+          },
+          "response_data": {
+            "order_number": "订单号",
+            "status": "订单状态",
+            "price": "订单单价",
+            "product_code": "产品编码",
+            "num": "卡密数量",
+            "face": "面值",
+            "create_time": "创建时间"
+          }
+        },
+        {
+          "name": "订单详情",
+          "path": "/api/order/order_info",
+          "method": "GET",
+          "request_params": {
+            "order_number": { "required": true, "type": "string", "description": "订单号" }
+          },
+          "response_data": {
+            "order_number": "订单号",
+            "price": "单价",
+            "face": "面值",
+            "num": "数量",
+            "status": "状态",
+            "product_code": "产品编码",
+            "create_time": "创建时间",
+            "cards": [
+              {
+                "id": "卡id",
+                "no": "卡号",
+                "pwd": "卡密",
+                "status": "卡券状态 (confirming待审核，success是有效，failed是无效)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "填写卡密",
+          "path": "/api/order/card_submit",
+          "method": "POST",
+          "request_params": {
+            "order_number": { "required": true, "type": "string", "description": "订单号" },
+            "cards": [
+              {
+                "no": { "required": false, "type": "string", "description": "卡号" },
+                "pwd": { "required": true, "type": "string", "description": "卡密" }
+              }
+            ]
+          }
+        },
+        {
+          "name": "确定订单 (商户审核)",
+          "path": "/api/order/order_confirm",
+          "method": "POST",
+          "request_params": {
+            "order_number": { "required": true, "type": "string", "description": "订单号" },
+            "cards": [
+              {
+                "id": { "required": true, "type": "string", "description": "卡券id" },
+                "status": { "required": true, "type": "string", "description": "状态 (success有效，failed无效)" }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

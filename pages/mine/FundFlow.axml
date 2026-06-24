@@ -1,0 +1,10 @@
+<view class="page">
+  <view a:if="{{list.length === 0}}" class="empty">没有更多的数据</view>
+  <view a:for="{{list}}" a:key="ref_order_no" class="item">
+    <view class="left">
+      <text class="title">订单号：{{item.ref_order_no || '-'}}</text>
+      <text class="time">{{item.create_time}}</text>
+    </view>
+    <text class="amount">{{item.amount}}</text>
+  </view>
+</view>

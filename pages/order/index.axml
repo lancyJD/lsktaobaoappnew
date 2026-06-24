@@ -1,0 +1,49 @@
+<view class="page">
+  <scroll-view class="tab-wrap" scroll-x="true">
+    <view class="tabs">
+      <view
+        a:for="{{tabList}}"
+        a:key="label"
+        class="tab {{item.label === selectTab ? 'active' : ''}}"
+        onTap="onSwitchTab"
+        data-status="{{item.status}}"
+        data-label="{{item.label}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view a:if="{{orderList.length === 0}}" class="empty">暂无订单</view>
+
+  <view a:for="{{orderList}}" a:key="order_number" class="card">
+    <view class="row">
+      <text class="label">订单号</text>
+      <text class="value">{{item.order_number}}</text>
+    </view>
+    <view class="row">
+      <text class="label">状态</text>
+      <text class="value">{{statusMap[item.status] || item.status}}</text>
+    </view>
+    <view class="row">
+      <text class="label">卡券名称</text>
+      <text class="value">{{item.name || item.name || '-'}}</text>
+    </view>
+    <view class="row">
+      <text class="label">面值</text>
+      <text class="value">{{item.face || 0}}</text>
+    </view>
+    <view class="row">
+      <text class="label">出让价格</text>
+      <text class="value">{{item.price || 0}}</text>
+    </view>
+    <view class="row">
+      <text class="label">数量</text>
+      <text class="value">{{item.num || 0}}</text>
+    </view>
+    <view class="actions">
+      <button a:if="{{role === 'merchant'}}" class="action-btn" open-type="share" data-item="{{item}}">分享订单</button>
+      <text class="action-link" data-order="{{item.order_number}}" onTap="toDetail">查看卡密详情</text>
+    </view>
+  </view>
+</view>

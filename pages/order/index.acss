@@ -1,0 +1,103 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding-bottom: 16px;
+}
+
+.tab-wrap {
+  white-space: nowrap;
+  background: #fff;
+}
+
+.tabs {
+  display: flex;
+  padding: 0 8px;
+}
+
+.tab {
+  padding: 12px 10px;
+  font-size: 14px;
+  color: #666;
+  position: relative;
+}
+
+.tab.active {
+  color: #333;
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  background: #faab0c;
+  border-radius: 2px;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 36px 0;
+}
+
+.card {
+  margin: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #888;
+}
+
+.value {
+  color: #333;
+  text-align: right;
+  max-width: 60%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 0 4px;
+}
+
+.action-btn {
+  margin: 0;
+  padding: 0 12px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 13px;
+  color: #1677ff;
+  background: transparent;
+  border: 1px solid #1677ff;
+  border-radius: 14px;
+  margin-right: 12px;
+}
+
+.action-btn::after {
+  display: none;
+}
+
+.action-link {
+  color: #1677ff;
+  font-size: 13px;
+}

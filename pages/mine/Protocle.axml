@@ -1,0 +1,10 @@
+<view class="wrap">
+  <view class="header">
+    <text class="title">{{title}}</text>
+  </view>
+  <scroll-view scroll-y="{{true}}" class="body">
+    <view class="content">
+      <text class="text">{{text}}</text>
+    </view>
+  </scroll-view>
+</view>

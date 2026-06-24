@@ -1,0 +1,88 @@
+<view class="user">
+  <view class="user-header">
+    <image class="banner" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/lskbg.png" mode="widthFix" />
+
+    <view a:if="{{isLogin}}" class="user-content">
+      <view class="user-top">
+        <image class="avatar" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-0.png" />
+      </view>
+      <view class="detail-right">
+        <text class="phone">{{userInfo.phone || ''}}</text>
+        <text class="tag">乐收卡用户</text>
+      </view>
+    </view>
+
+    <view a:else class="login-btn" onTap="goLogin">立即登录</view>
+
+    <view class="user-money-group">
+      <view class="le-user-header">
+        <view class="left">
+          <view class="label">我的账户</view>
+          <view class="money-row">
+            <view class="money-item">
+              <view class="le-money">
+                <text class="money-num">{{amount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="right">
+          <view class="text" onTap="onTapFundFlow">
+            <text>{{role === 'merchant' ? '资金记录' : '提现记录'}}</text>
+            <text class="arrow">›</text>
+          </view>
+          <view a:if="{{role === 'client'}}" class="botton-tixian" catchTap="goWithdrawApply">我要提现</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="user-menu-group">
+    <view class="box-menu">
+      <view class="cell" onTap="onTapFundFlow">
+        <view class="body">
+          <image class="icon" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-6.png" />
+          <text>{{role === 'merchant' ? '资金记录' : '收款记录'}}</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+
+
+      <view a:if="{{role === 'client'}}" class="cell" onTap="goWithdrawAccount">
+        <view class="body">
+          <image class="icon" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-3.png" />
+          <text>收款账户</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+
+      <view a:if="{{role === 'client'}}" class="cell" onTap="goOrder">
+        <view class="body">
+          <image class="icon" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-1.png" />
+          <text>转让记录</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+
+      <view a:if="{{role === 'client'}}" class="cell" onTap="goCertified">
+        <view class="body">
+          <image class="icon" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-2.png" />
+          <text>实名认证</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+
+      <view class="cell last" onTap="openKefu">
+        <view class="body">
+          <image class="icon" src="https://szlyx.oss-cn-beijing.aliyuncs.com/page/u-5.png" />
+          <text>联系客服</text>
+        </view>
+        <text class="chev">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view a:if="{{isLogin}}" class="logout" onTap="confirmLogout">
+    <text>退出登录</text>
+  </view>
+</view>

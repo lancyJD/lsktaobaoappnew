@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{selectedType===1?'active':''}}" data-type="1" onTap="switchType">支付宝</view>
+    <view class="tab {{selectedType===2?'active':''}}" data-type="2" onTap="switchType">银行卡</view>
+  </view>
+
+  <view class="card">
+    <view class="row"><text class="label">可提现金额(元)</text><text>{{currentAmount}}</text></view>
+    <view class="row"><text class="label">申请提现金额(元)</text><input class="input" disabled="{{initLoading || submitLoading}}" value="{{withdrawal_amt}}" onInput="onAmtInput" placeholder="请输入提现金额" /></view>
+    <view class="row"><text class="label">提现手续费(元)</text><text>{{withdrawCharge}}</text></view>
+    <view class="row"><text class="label">提现账号</text><text>{{accountText}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="label">短信验证码</text>
+      <input class="input" disabled="{{initLoading || submitLoading}}" value="{{auth_code}}" onInput="onCodeInput" placeholder="请输入验证码" />
+      <button size="mini" disabled="{{disableSms || initLoading || submitLoading}}" onTap="sendSMS">{{msgTitle}}</button>
+    </view>
+  </view>
+
+  <button class="btn" type="primary" loading="{{submitLoading}}" disabled="{{initLoading || submitLoading}}" onTap="submitWithdrawal">{{initLoading ? '数据加载中...' : '提交'}}</button>
+</view>

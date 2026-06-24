@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 商家：未登录引导 -->
+  <view a:if="{{role === 'merchant' && !isLogin}}" class="card">
+    <view class="row total">
+      <text>当前未登录，请先登录后使用</text>
+    </view>
+    <button class="submit-btn" type="primary" onTap="toLogin">去登录</button>
+  </view>
+
+  <!-- 商家：创建订单表单 -->
+  <view a:if="{{role === 'merchant' && isLogin}}" class="card">
+    <!-- 卡券类型：整行点击跳搜索 -->
+    <view class="row tap-row" onTap="chooseProduct">
+      <text class="label">卡券类型</text>
+      <view class="select-value {{(form.product_name || form.product_type) ? '' : 'placeholder'}}">
+        {{form.product_name || form.product_type || '请选择卡券类型'}}
+      </view>
+      <view class="link-btn">选择 ›</view>
+    </view>
+
+    <view class="row">
+      <text class="label">单张面值</text>
+      <input class="input" type="number" placeholder="请输入面值" value="{{form.face}}" onInput="onFaceInput" />
+    </view>
+
+    <view class="row">
+      <text class="label">单张收购价</text>
+      <input class="input" type="number" placeholder="请输入收购价" value="{{form.price}}" onInput="onPriceInput" />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="row">
+      <text class="label">数量</text>
+      <input class="input" type="number" placeholder="请输入数量" value="{{form.num}}" onInput="onNumInput" />
+    </view>
+
+    <view class="row">
+      <text class="label">总价</text>
+      <text class="value">{{totalAmount}} 元</text>
+    </view>
+
+    <view class="row">
+      <text class="label">卖家手机号</text>
+      <input class="input" type="number" placeholder="请输入卖家手机号" value="{{form.phone}}" onInput="onPhoneInput" />
+    </view>
+  </view>
+
+  <button a:if="{{role === 'merchant' && isLogin}}" class="submit-btn" type="primary" loading="{{submitLoading}}" onTap="onSubmit">立即创建</button>
+
+  <!-- 客户：选择待填单订单 -->
+  <view a:if="{{role === 'client'}}" class="card">
+    <view a:if="{{clientOrderOptions.length > 0}}">
+      <view class="row">
+        <text class="label">选择订单</text>
+        <view class="picker-wrap">
+          <picker class="picker" mode="selector" range="{{clientOrderOptions}}" range-key="label" value="{{clientOrderIndex}}" onChange="onClientOrderChange">
+            <view class="select-value {{selectedOrderLabel ? '' : 'placeholder'}}">{{selectedOrderLabel || '请选择待填单订单'}}</view>
+          </picker>
+        </view>
+        <text class="link">›</text>
+      </view>
+      <view a:if="{{selectedOrder}}" class="row"><text class="label">订单号</text><text class="value">{{selectedOrder.order_number || '-'}}</text></view>
+      <view a:if="{{selectedOrder}}" class="row"><text class="label">状态</text><text class="value">{{statusMap[selectedOrder.status] || selectedOrder.status || '-'}}</text></view>
+      <view a:if="{{selectedOrder}}" class="row"><text class="label">卡种</text><text class="value">{{selectedOrder.product_code || selectedOrder.name || '-'}}</text></view>
+      <view a:if="{{selectedOrder}}" class="row"><text class="label">数量</text><text class="value">{{selectedOrder.num || 0}}</text></view>
+    </view>
+    <view a:else class="empty">当前暂无待提交订单</view>
+  </view>
+
+  <!-- 客户：提交卡密 -->
+  <view a:if="{{role === 'client' && selectedOrder && selectedOrder.order_number}}" class="card">
+    <view class="row">
+      <text class="label">提交方式</text>
+      <view class="seg-wrap">
+        <view class="seg-item {{submitMode === 1 ? 'active' : ''}}" data-mode="1" onTap="changeSubmitMode">单张提交</view>
+        <view class="seg-item {{submitMode === 2 ? 'active' : ''}}" data-mode="2" onTap="changeSubmitMode">批量提交</view>
+      </view>
+    </view>
+
+    <view a:if="{{submitMode === 1}}">
+      <view class="row"><text class="label">卡号</text><input class="input" value="{{clientForm.number}}" onInput="onClientNoInput" placeholder="请输入卡号(选填)" /></view>
+      <view class="row"><text class="label"><text class="required">*</text>卡密</text><input class="input" value="{{clientForm.secret}}" onInput="onClientPwdInput" placeholder="请输入卡密" /></view>
+    </view>
+
+    <view a:else class="batch-wrap">
+      <textarea class="batch" value="{{clientForm.batch}}" onInput="onClientBatchInput" placeholder="{{batchTips}}" maxlength="-1" show-count="{{false}}" auto-height="{{true}}" />
+    </view>
+  </view>
+
+  <button a:if="{{role === 'client' && selectedOrder && selectedOrder.order_number}}" class="submit-btn" type="primary" loading="{{submitLoading}}" onTap="onSubmitCards">提交卡号卡密</button>
+</view>

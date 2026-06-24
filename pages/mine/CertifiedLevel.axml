@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="card" onTap="goPrimary">
+    <view class="title">初级认证</view>
+    <view class="desc">完成后可用额度为2000元</view>
+    <view class="status {{has_auth?'ok':'no'}}">{{has_auth?'已认证':'未认证'}}</view>
+  </view>
+
+  <!-- <view class="card" onTap="submitAdvanced">
+    <view class="title">高级认证</view>
+    <view class="desc">完成后可用额度不限额</view>
+    <view class="status no">未认证</view>
+  </view> -->
+</view>

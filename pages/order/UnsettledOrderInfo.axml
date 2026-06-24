@@ -1,0 +1,71 @@
+<view class="page">
+  <view a:if="{{loading}}" class="empty">加载中...</view>
+
+  <view a:elif="{{!isLogin}}" class="empty-wrap">
+    <view class="empty">登录后查看回款信息</view>
+    <button class="primary-btn" type="primary" onTap="goLogin">立即登录</button>
+  </view>
+
+  <view a:elif="{{hasData}}" class="content">
+    <view class="hero-card">
+      <view class="hero-top">
+        <text class="hero-tag">待回款订单</text>
+        <view class="hero-amount-block">
+          <text class="hero-amount">¥{{detail.settlementText}}</text>
+          <text class="hero-amount-label">结算金额</text>
+        </view>
+      </view>
+      <text class="hero-title">{{detail.itemTitle}}</text>
+      <view class="hero-bottom">
+        <text class="hero-id-chip">商品编号 {{detail.itemId}}</text>
+        <text a:if="{{detail.orderTime}}" class="hero-time">{{detail.orderTime}}</text>
+      </view>
+    </view>
+
+    <view class="detail-card">
+      <view class="card-title-row">
+        <text class="card-title">回款明细</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单号</text>
+        <text class="info-value">{{detail.orderNumber}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">预计卡数</text>
+        <text class="info-value">{{detail.expectedNum}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">成功张数</text>
+        <text class="info-value">{{detail.successNum}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单单价</text>
+        <text class="info-value">¥{{detail.priceText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">服务费率</text>
+        <text class="info-value">{{detail.serviceRateText}}</text>
+      </view>
+      <view class="info-row highlight">
+        <text class="info-label strong">结算金额</text>
+        <text class="info-value amount">¥{{detail.settlementText}}</text>
+      </view>
+    </view>
+
+    <view a:if="{{detail.screenshot}}" class="shot-section">
+      <view class="card-title-row">
+        <text class="card-title">游戏截图</text>
+      </view>
+      <view class="image-card">
+        <image class="screenshot" src="{{detail.screenshot}}" mode="widthFix" />
+      </view>
+    </view>
+
+    <view class="footer-space"></view>
+    <view class="footer-bar">
+      <button class="pay-btn" type="primary" loading="{{paying}}" onTap="goPay">去付款</button>
+    </view>
+  </view>
+
+  <view a:else class="empty">暂无待回款订单</view>
+</view>

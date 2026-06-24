@@ -1,0 +1,68 @@
+<view class="page">
+  <scroll-view class="scroll" scroll-y="true">
+    <!-- 筛选 -->
+    <view class="card filter-card">
+      <view class="field">
+        <text class="label">淘宝商品ID</text>
+        <input class="input" placeholder="请输入淘宝商品ID" value="{{filterTaobaoId}}" onInput="onTaobaoIdInput" />
+      </view>
+      <view class="field">
+        <text class="label">淘宝商品名称</text>
+        <input class="input" placeholder="请输入淘宝商品名称" value="{{filterTaobaoName}}" onInput="onTaobaoNameInput" />
+      </view>
+      <view class="field row-picker">
+        <text class="label">游戏</text>
+        <picker mode="selector" range="{{gameLabels}}" value="{{gameIndex}}" onChange="onGameChange">
+          <view class="picker-val">{{gameLabels[gameIndex] || '请选择游戏'}}</view>
+        </picker>
+      </view>
+      <view class="field row-picker">
+        <text class="label">发货模式</text>
+        <picker mode="selector" range="{{deliveryLabels}}" value="{{deliveryIndex}}" onChange="onDeliveryChange">
+          <view class="picker-val">{{deliveryLabels[deliveryIndex] || '请选择发货模式'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="btn-row">
+      <button class="btn primary" loading="{{loading}}" onTap="onSearch">搜索</button>
+    </view>
+    <view class="btn-row split">
+      <button class="btn outline" onTap="onAuthRefresh">主账号授权更新：{{authStatusText}}</button>
+    </view>
+    <view class="btn-row">
+      <button class="btn secondary" onTap="onAddConfig">添加商品配置</button>
+    </view>
+
+    <!-- 文档说明 -->
+    <view class="doc-tip" onTap="openTaobaoDoc">
+      <text class="doc-text">淘宝开放平台相关说明（点此查看文档链接）</text>
+    </view>
+
+    <!-- 列表（卡片模拟表格） -->
+    <view class="table-head">
+      <text class="th th-id">淘宝商品ID</text>
+      <text class="th th-name">名称</text>
+      <text class="th th-game">游戏</text>
+    </view>
+    <view a:if="{{list.length === 0}}" class="empty">没有数据</view>
+    <view a:for="{{list}}" a:key="id" class="item-card">
+      <view class="item-top">
+        <text class="tb-id">{{item.taobao_item_id || item.item_id || '-'}}</text>
+        <text class="tb-name">{{item.taobao_title || item.title || '-'}}</text>
+      </view>
+      <view class="item-mid">
+        <text class="meta">游戏：{{item.game_name || '-'}}</text>
+        <text class="meta">发货：{{item.delivery_mode_name || item.delivery_mode || '-'}}</text>
+      </view>
+      <view class="item-bot">
+        <text class="meta small">修改人：{{item.modifier || item.update_by || '-'}}</text>
+        <text class="meta small">时间：{{item.updated_at || item.modify_time || '-'}}</text>
+      </view>
+      <view class="item-actions">
+        <text class="link" data-item="{{item}}" onTap="onEditItem">编辑</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
